@@ -1,0 +1,51 @@
+{
+    "name": "itmosoft/laravel-health",
+    "description": "Extensible health checks for Laravel applications.",
+    "keywords": [
+        "laravel",
+        "health",
+        "monitoring",
+        "readiness",
+        "liveness"
+    ],
+    "license": "MIT",
+    "require": {
+        "php": "^8.3",
+        "illuminate/console": "^12.0|^13.0",
+        "illuminate/contracts": "^12.0|^13.0",
+        "illuminate/database": "^12.0|^13.0",
+        "illuminate/filesystem": "^12.0|^13.0",
+        "illuminate/http": "^12.0|^13.0",
+        "illuminate/support": "^12.0|^13.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^10.0|^11.0",
+        "phpunit/phpunit": "^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "ItmoSoft\\Health\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "ItmoSoft\\Health\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "ItmoSoft\\Health\\HealthServiceProvider"
+            ],
+            "aliases": {
+                "Health": "ItmoSoft\\Health\\Facades\\Health"
+            }
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "test:unit": "phpunit --testsuite=Unit"
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
